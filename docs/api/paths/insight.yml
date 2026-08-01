@@ -1,0 +1,2285 @@
+paths:
+  /v1/insight/expense/asset:
+    get:
+      summary: Insight into expenses, grouped by asset account.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, grouped by asset account.
+      operationId: insightExpenseAsset
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of asset accounts and expense details. Each asset account has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/expense/bill:
+    get:
+      summary: Insight into expenses, grouped by bill.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, grouped by (any) bill.
+      operationId: insightExpenseBill
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: bills[]
+          description: |
+            The bills to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of budget and expense details. Each budget has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/expense/budget:
+    get:
+      summary: Insight into expenses, grouped by budget.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, grouped by (any) budget.
+      operationId: insightExpenseBudget
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: budgets[]
+          description: |
+            The budgets to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of budget and expense details. Each budget has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/expense/category:
+    get:
+      summary: Insight into expenses, grouped by category.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, grouped by (any) category.
+      operationId: insightExpenseCategory
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: categories[]
+          description: |
+            The categories to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of category and expense details. Each category has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/expense/expense:
+    get:
+      summary: Insight into expenses, grouped by expense account.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, grouped by expense account.
+      operationId: insightExpenseExpense
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you add the accounts ID's of expense accounts, only those accounts
+            are included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. You can combine both asset / liability and expense account ID's.
+            Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of expense accounts and expense details. Each expense account has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/expense/no-bill:
+    get:
+      summary: Insight into expenses, without bill.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, including only expenses with no bill.
+      operationId: insightExpenseNoBill
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of expense details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/expense/no-budget:
+    get:
+      summary: Insight into expenses, without budget.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, including only expenses with no budget.
+      operationId: insightExpenseNoBudget
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of expense details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/expense/no-category:
+    get:
+      summary: Insight into expenses, without category.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, including only expenses with no category.
+      operationId: insightExpenseNoCategory
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of expense details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/expense/no-tag:
+    get:
+      summary: Insight into expenses, without tag.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, including only expenses with no tag.
+      operationId: insightExpenseNoTag
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of expense details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/expense/tag:
+    get:
+      summary: Insight into expenses, grouped by tag.
+      description: |
+        This endpoint gives a summary of the expenses made by the user, grouped by (any) tag.
+      operationId: insightExpenseTag
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: tags[]
+          description: |
+            The tags to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of tag and expense details. Each tag has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/expense/total:
+    get:
+      summary: Insight into total expenses.
+      description: |
+        This endpoint gives a sum of the total expenses made by the user.
+      operationId: insightExpenseTotal
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only withdrawals from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'A list of sums in different currencies.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/income/asset:
+    get:
+      summary: Insight into income, grouped by asset account.
+      description: |
+        This endpoint gives a summary of the income received by the user, grouped by asset account.
+      operationId: insightIncomeAsset
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only deposits to those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of asset accounts and income details. Each asset account has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/income/category:
+    get:
+      summary: Insight into income, grouped by category.
+      description: |
+        This endpoint gives a summary of the income received by the user, grouped by (any) category.
+      operationId: insightIncomeCategory
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: categories[]
+          description: |
+            The categories to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only deposits to those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of category and income details. Each category has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/income/no-category:
+    get:
+      summary: Insight into income, without category.
+      description: |
+        This endpoint gives a summary of the income received by the user, including only income with no category.
+      operationId: insightIncomeNoCategory
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only deposits to those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of income details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/income/no-tag:
+    get:
+      summary: Insight into income, without tag.
+      description: |
+        This endpoint gives a summary of the income received by the user, including only income with no tag.
+      operationId: insightIncomeNoTag
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only deposits to those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of income details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/income/revenue:
+    get:
+      summary: Insight into income, grouped by revenue account.
+      description: |
+        This endpoint gives a summary of the income received by the user, grouped by revenue account.
+      operationId: insightIncomeRevenue
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you add the accounts ID's of revenue accounts, only those accounts
+            are included in the results. If you include ID's of asset accounts or liabilities, only deposits to those
+            asset accounts / liabilities will be included. You can combine both asset / liability and deposit account ID's.
+            Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of revenue accounts and income details. Each revenue account has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/income/tag:
+    get:
+      summary: Insight into income, grouped by tag.
+      description: |
+        This endpoint gives a summary of the income received by the user, grouped by (any) tag.
+      operationId: insightIncomeTag
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: tags[]
+          description: |
+            The tags to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only deposits to those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of tag and income details. Each tag has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/income/total:
+    get:
+      summary: Insight into total income.
+      description: |
+        This endpoint gives a sum of the total income received by the user.
+      operationId: insightIncomeTotal
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only deposits to those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of sums in different currencies.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/transfer/asset:
+    get:
+      summary: Insight into transfers, grouped by account.
+      description: |
+        This endpoint gives a summary of the transfers made by the user, grouped by asset account or lability.
+      operationId: insightTransfers
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only transfers between those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of asset accounts and transfer details. Each asset account has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTransfer'
+  /v1/insight/transfer/category:
+    get:
+      summary: Insight into transfers, grouped by category.
+      description: |
+        This endpoint gives a summary of the transfers made by the user, grouped by (any) category.
+      operationId: insightTransferCategory
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: categories[]
+          description: |
+            The categories to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only transfers between those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of category and transfer details. Each category has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/transfer/no-category:
+    get:
+      summary: Insight into transfers, without category.
+      description: |
+        This endpoint gives a summary of the transfers made by the user, including only transfers with no category.
+      operationId: insightTransferNoCategory
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only transfers between those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of transfer details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/transfer/no-tag:
+    get:
+      summary: Insight into expenses, without tag.
+      description: |
+        This endpoint gives a summary of the transfers made by the user, including only transfers with no tag.
+      operationId: insightTransferNoTag
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only transfers from those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of transfer details. One row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'
+  /v1/insight/transfer/tag:
+    get:
+      summary: Insight into transfers, grouped by tag.
+      description: |
+        This endpoint gives a summary of the transfers created by the user, grouped by (any) tag.
+      operationId: insightTransferTag
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: tags[]
+          description: |
+            The tags to be included in the results.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only transfers between those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of tag and transfer details. Each tag has one row per currency.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightGroup'
+  /v1/insight/transfer/total:
+    get:
+      summary: Insight into total transfers.
+      description: |
+        This endpoint gives a sum of the total amount transfers made by the user.
+      operationId: insightTransferTotal
+      tags:
+        - insight
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+
+        - in: query
+          name: accounts[]
+          description: |
+            The accounts to be included in the results. If you include ID's of asset accounts or liabilities, only transfers between those
+            asset accounts / liabilities will be included. Other account ID's will be ignored.
+          required: false
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+            example: [1, 2, 3]
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'A list of sums in different currencies.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InsightTotal'

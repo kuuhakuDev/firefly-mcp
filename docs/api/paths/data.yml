@@ -1,0 +1,748 @@
+paths:
+  /v1/data/bulk/transactions:
+    post:
+      summary: Bulk update transaction properties. For more information, see https://docs.firefly-iii.org/references/firefly-iii/api/specials/
+      description: |
+        Allows you to update transactions in bulk.
+      operationId: bulkUpdateTransactions
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The JSON query.
+          required: true
+          schema:
+            type: string
+            format: json
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "204":
+          description: Empty response when the update was successful. A future improvement is to include the changed transactions.
+  /v1/data/destroy:
+    delete:
+      tags:
+        - data
+      operationId: destroyData
+      summary: Endpoint to destroy user data
+      description: |
+        A call to this endpoint deletes the requested data type. Use it with care and always with user permission.
+        The demo user is incapable of using this endpoint.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "204":
+          description: Empty response when data has been destroyed.
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: objects
+          description: The type of data that you wish to destroy. You can only use one at a time.
+          required: true
+          schema:
+            $ref: '#/components/schemas/DataDestroyObject'
+  /v1/data/export/accounts:
+    get:
+      summary: Export account data from Firefly III
+      description: |
+        This endpoint allows you to export your accounts from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportAccounts
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/bills:
+    get:
+      summary: Export bills from Firefly III
+      description: |
+        This endpoint allows you to export your bills from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportBills
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/budgets:
+    get:
+      summary: Export budgets and budget amount data from Firefly III
+      description: |
+        This endpoint allows you to export your budgets and associated budget data from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportBudgets
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/categories:
+    get:
+      summary: Export category data from Firefly III
+      description: |
+        This endpoint allows you to export your categories from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportCategories
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/piggy-banks:
+    get:
+      summary: Export piggy banks from Firefly III
+      description: |
+        This endpoint allows you to export your piggy banks from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportPiggies
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/recurring:
+    get:
+      summary: Export recurring transaction data from Firefly III
+      description: |
+        This endpoint allows you to export your recurring transactions from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportRecurring
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/rules:
+    get:
+      summary: Export rule groups and rule data from Firefly III
+      description: |
+        This endpoint allows you to export your rules and rule groups from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportRules
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/tags:
+    get:
+      summary: Export tag data from Firefly III
+      description: |
+        This endpoint allows you to export your tags from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportTags
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/export/transactions:
+    get:
+      summary: Export transaction data from Firefly III
+      description: |
+        This endpoint allows you to export transactions from Firefly III into a file. Currently supports CSV exports only.
+      operationId: exportTransactions
+      tags:
+        - data
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: start
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end
+          description: |
+            A date formatted YYYY-MM-DD.
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: accounts
+          explode: false
+          description: |
+            Limit the export of transactions to these accounts only. Only asset accounts will be accepted. Other types will be silently dropped.
+          required: false
+          example: "1,2,3"
+          schema:
+            type: string
+            format: string
+        - in: query
+          name: type
+          description: The file type the export file (CSV is currently the only option).
+          required: false
+          schema:
+            $ref: '#/components/schemas/ExportFileFilter'
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: 'The exported transaction in a file.'
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+  /v1/data/purge:
+    delete:
+      tags:
+        - data
+      operationId: purgeData
+      summary: Endpoint to purge user data
+      description: |
+        A call to this endpoint purges all previously deleted data. Use it with care and always with user permission.
+        The demo user is incapable of using this endpoint.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "204":
+          description: Empty response when data has been purged.
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+

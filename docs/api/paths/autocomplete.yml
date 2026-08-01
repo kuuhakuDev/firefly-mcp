@@ -1,0 +1,1279 @@
+paths:
+  /v1/autocomplete/accounts:
+    get:
+      tags:
+        - autocomplete
+      operationId: getAccountsAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+        - in: query
+          name: date
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "2026-03-01"
+          description: If the account is an asset account or a liability, the autocomplete will also return the balance of the account on this date.
+        - in: query
+          name: types
+          description: Optional filter on the account type(s) used in the autocomplete.
+          required: false
+          explode: false
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/AccountTypeFilter'
+      summary: Returns all accounts of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of accounts with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteAccountArray'
+  /v1/autocomplete/bills:
+    get:
+      tags:
+        - autocomplete
+      operationId: getBillsAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all bills of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of bills with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteBillArray'
+  /v1/autocomplete/budgets:
+    get:
+      tags:
+        - autocomplete
+      operationId: getBudgetsAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all budgets of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: A list of budgets with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteBudgetArray'
+  /v1/autocomplete/categories:
+    get:
+      tags:
+        - autocomplete
+      operationId: getCategoriesAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all categories of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of categories with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteCategoryArray'
+  /v1/autocomplete/currencies:
+    get:
+      tags:
+        - autocomplete
+      operationId: getCurrenciesAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all currencies of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: A list of currencies with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteCurrencyArray'
+  /v1/autocomplete/currencies-with-code:
+    get:
+      tags:
+        - autocomplete
+      operationId: getCurrenciesCodeAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all currencies of the user returned in a basic auto-complete array. This endpoint is DEPRECATED and I suggest you DO NOT use it.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of currencies with very basic information and the currency code between brackets. This endpoint is DEPRECATED and I suggest you DO NOT use it.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteCurrencyCodeArray'
+  /v1/autocomplete/object-groups:
+    get:
+      tags:
+        - autocomplete
+      operationId: getObjectGroupsAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all object groups of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: A list of object groups with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteObjectGroupArray'
+  /v1/autocomplete/piggy-banks:
+    get:
+      tags:
+        - autocomplete
+      operationId: getPiggiesAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all piggy banks of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: A list of piggy banks with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompletePiggyArray'
+  /v1/autocomplete/piggy-banks-with-balance:
+    get:
+      tags:
+        - autocomplete
+      operationId: getPiggiesBalanceAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all piggy banks of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of piggy banks with very basic balance information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompletePiggyBalanceArray'
+  /v1/autocomplete/recurring:
+    get:
+      tags:
+        - autocomplete
+      operationId: getRecurringAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all recurring transactions of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: A list of recurring transactions with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteRecurrenceArray'
+  /v1/autocomplete/rule-groups:
+    get:
+      tags:
+        - autocomplete
+      operationId: getRuleGroupsAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all rule groups of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: A list of rule groups with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteRuleGroupArray'
+  /v1/autocomplete/rules:
+    get:
+      tags:
+        - autocomplete
+      operationId: getRulesAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all rules of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "200":
+          description: A list of rules with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteRuleArray'
+  /v1/autocomplete/subscriptions:
+    get:
+      tags:
+        - autocomplete
+      operationId: getSubscriptionsAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all subscriptions of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of subscriptions with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteBillArray'
+  /v1/autocomplete/tags:
+    get:
+      tags:
+        - autocomplete
+      operationId: getTagAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all tags of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of tags with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteTagArray'
+  /v1/autocomplete/transaction-types:
+    get:
+      tags:
+        - autocomplete
+      operationId: getTransactionTypesAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all transaction types returned in a basic auto-complete array. English only.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of transaction types with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteTransactionTypeArray'
+  /v1/autocomplete/transactions:
+    get:
+      tags:
+        - autocomplete
+      operationId: getTransactionsAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all transaction descriptions of the user returned in a basic auto-complete array.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of transaction descriptions with very basic information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteTransactionArray'
+  /v1/autocomplete/transactions-with-id:
+    get:
+      tags:
+        - autocomplete
+      operationId: getTransactionsIDAC
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: query
+          name: query
+          description: The autocomplete search query.
+          required: false
+          schema:
+            type: string
+            format: string
+          example: "string"
+        - in: query
+          name: limit
+          description: The number of items returned.
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: 10
+      summary: Returns all transactions, complemented with their ID, of the user returned in a basic auto-complete array. This endpoint is DEPRECATED and I suggest you DO NOT use it.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: A list of transactions with very basic information. This endpoint is DEPRECATED and I suggest you DO NOT use it.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutocompleteTransactionIDArray'

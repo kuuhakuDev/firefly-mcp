@@ -1,0 +1,38 @@
+services:
+  firefly-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Swap the runtime image here (see the comments in the Dockerfile):
+        #   - gcr.io/distroless/static-debian12:nonroot  (default, recommended)
+        #   - scratch
+        #   - alpine:3.20
+        RUNTIME_IMAGE: gcr.io/distroless/static-debian12:nonroot
+    image: firefly-mcp:latest
+    container_name: firefly-mcp
+    restart: unless-stopped
+
+    # Loads FIREFLY_URL, FIREFLY_TOKEN, etc. from your .env file.
+    # NOTE: the file must exist next to this compose file.
+    env_file:
+      - .env
+
+    # Flags override env vars, so the container always runs as an HTTP server
+    # even if .env says FIREFLY_TRANSPORT=stdio.
+    command: ["-transport", "http", "-addr", ":8443", "-path", "/mcp"]
+
+    ports:
+      # Host port is configurable at build/run time:
+      #   FIREFLY_MCP_PORT=9000 docker compose up
+      - "${FIREFLY_MCP_PORT:-8443}:8443"
+
+    # Hardening for a non-root server: read-only root filesystem, no new
+    # privileges, and no Linux capabilities.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

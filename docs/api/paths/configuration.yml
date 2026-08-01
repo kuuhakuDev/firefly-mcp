@@ -1,0 +1,191 @@
+paths:
+  /v1/configuration:
+    get:
+      summary: Get Firefly III system configuration values.
+      description: Returns all editable and not-editable configuration values for this Firefly III installation
+      operationId: getConfiguration
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+      tags:
+        - configuration
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: System configuration values
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                $ref: '#/components/schemas/ConfigurationArray'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigurationArray'
+  /v1/configuration/{name}:
+    get:
+      summary: Get a single Firefly III system configuration value
+      description: Returns one configuration variable for this Firefly III installation
+      operationId: getSingleConfiguration
+      tags:
+        - configuration
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: path
+          name: name
+          required: true
+          schema:
+            $ref: '#/components/schemas/ConfigValueFilter'
+          description: The name of the configuration value you want to know.
+      responses:
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+        "200":
+          description: One system configuration value
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigurationSingle'
+    put:
+      tags:
+        - configuration
+      summary: Update configuration value
+      operationId: setConfiguration
+      description: Set a single configuration value. Not all configuration values can be updated so the list of accepted configuration variables is small.
+      parameters:
+        - name: X-Trace-Id
+          in: header
+          description: Unique identifier associated with this request.
+          required: false
+          example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+          schema:
+            type: string
+            format: uuid
+            example: 40c71bbb-c676-4f24-83cf-cc725d7d7a00
+
+        - in: path
+          name: name
+          required: true
+          schema:
+            $ref: '#/components/schemas/ConfigValueUpdateFilter'
+          description: The name of the configuration value you want to update.
+      responses:
+        "200":
+          description: 'New configuration value stored, result in response.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigurationSingle'
+        "422":
+          description: 'Validation error. The body will have the exact details.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthenticatedResponse'
+
+        "404":
+          description: Page not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+
+        "500":
+          description: Internal exception
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalExceptionResponse'
+
+      requestBody:
+        description: JSON array with the necessary account information or key=value pairs. See the model for the exact specifications.
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConfigurationUpdate'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfigurationUpdate'
+        required: true

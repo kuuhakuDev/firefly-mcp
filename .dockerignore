@@ -1,0 +1,8 @@
+.git
+bin/
+docs/
+.env
+*.exe
+*.log
+Dockerfile
+docker-compose-build.yml

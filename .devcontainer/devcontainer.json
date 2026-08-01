@@ -1,0 +1,19 @@
+{
+  "name": "Go Dev",
+  "image": "golang:1.26.5-bookworm",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go"]
+    },
+    "zed": {
+      "extensions": [
+        "zed:go",
+        "zed:language-tools"
+      ]
+    }
+  },
+  "postCreateCommand": "echo 'export PATH=/go/bin:/usr/local/go/bin:$PATH' > /etc/profile.d/go-path.sh && chmod +x /etc/profile.d/go-path.sh && go version && go install golang.org/x/tools/gopls@latest",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ]
+}

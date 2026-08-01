@@ -1,0 +1,30 @@
+title: "A single webhook (store)"
+type: object
+required:
+  - title
+  - trigger
+  - response
+  - delivery
+  - url
+properties:
+  active:
+    type: boolean
+    example: false
+    description: Boolean to indicate if the webhook is active
+  title:
+    type: string
+    format: string
+    example: "Update magic mirror on new transaction"
+    description: A title for the webhook for easy recognition.
+  triggers:
+    $ref: '#/components/schemas/WebhookTriggerArray'
+  responses:
+    $ref: '#/components/schemas/WebhookResponseArray'
+  deliveries:
+    $ref: '#/components/schemas/WebhookDeliveryArray'
+  url:
+    type: string
+    format: string
+    example: "https://example.com"
+    readOnly: false
+    description: The URL of the webhook. Has to start with `https`.

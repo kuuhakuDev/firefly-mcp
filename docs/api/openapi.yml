@@ -1,0 +1,935 @@
+openapi: 3.0.0
+servers:
+  - description: Firefly III demo site
+    url: https://demo.firefly-iii.org/api
+  - description: "Local development server (do not use)"
+    url: http://firefly.sd.internal/api
+info:
+  title: Firefly III API v6.5.5
+  description: |
+    This is the documentation of the Firefly III API. Please report any bugs or issues. You may use the "Authorize" button to try the API below.
+    <br><br>
+    Please keep in mind that the demo site does **not** accept requests from `curl`, `colly`, `wget`, etc. You must use a browser or a tool like Insomnia to make your test requests.
+    <br><br>
+    To learn more about the idiosyncrasies of this API, please read about the API in the [Firefly III API documentation](https://docs.firefly-iii.org/references/firefly-iii/api/).
+    <br><br>
+    <small>This file was last generated on 2026-03-15 @ 08:08:22 (Europe/Amsterdam)</small>
+
+  version: "v6.5.5"
+  contact:
+    name: James Cole
+    email: james@firefly-iii.org
+    url: https://firefly-iii.org
+  license:
+    name: AGPLv3
+    url: 'https://www.gnu.org/licenses/agpl-3.0.en.html'
+tags:
+  - name: about
+    description: These endpoints deliver general system information, version- and meta information.
+  - name: accounts
+    description: Endpoints that deliver all of the user&#039;s asset, expense and other accounts (and the metadata) together with related transactions, piggy banks and other objects. Also delivers endpoints for CRUD operations for accounts.
+  - name: attachments
+    description: Endpoints to manage the attachments of the authenticated user, including up- and downloading of the files.
+  - name: autocomplete
+    description: Auto-complete endpoints show basic information about Firefly III models, like the name and maybe some amounts. They all support a search query and can be used to autocomplete data in forms. Autocomplete return values always have a &quot;name&quot;-field.
+  - name: available_budgets
+    description: Endpoints to manage the total available amount that the user has made available to themselves. Used in periodic budgeting.
+  - name: bills
+    description: Endpoints to manage a user&#039;s bills and all related objects.
+  - name: budgets
+    description: Endpoints to manage a user&#039;s budgets and get info on the related objects, like limits.
+  - name: categories
+    description: Endpoints to manage a user&#039;s categories and get information on transactions and other related objects.
+  - name: charts
+    description: The &quot;charts&quot; endpoints deliver optimised data for charts and graphs.
+  - name: configuration
+    description: These endpoints allow you to manage and update the Firefly III configuration. You need to have the &quot;owner&quot; role to update configuration.
+  - name: currencies
+    description: Endpoints to manage the currencies in Firefly III. Depending on the user&#039;s role you can also disable and enable them, or add new ones.
+  - name: currency_exchange_rates
+    description: All currency exchange rates.
+  - name: data
+    description: The &quot;data&quot;-endpoints manage generic Firefly III and user-specific data.
+  - name: insight
+    description: The &quot;insight&quot; endpoints try to deliver sums, balances and insightful information in the broadest sense of the word.
+  - name: links
+    description: Endpoints to manage links between transactions, and manage the type of links available.
+  - name: object_groups
+    description: Endpoints to control and manage all of the user&#039;s object groups. Can only be created in conjunction with another object (for example a piggy bank) and will auto-delete when no other items are linked to it.
+  - name: piggy_banks
+    description: Endpoints to control and manage all of the user&#039;s piggy banks and related objects and information.
+  - name: preferences
+    description: These endpoints can be used to manage the user&#039;s preferences, including some hidden ones.
+  - name: recurrences
+    description: Use these endpoints to manage the user&#039;s recurring transactions, trigger the creation of transactions and manage the settings.
+  - name: rule_groups
+    description: Manage all of the user&#039;s groups of rules and trigger the execution of entire groups.
+  - name: rules
+    description: These endpoints can be used to manage all of the user&#039;s rules. Also includes triggers to execute or test rules and individual triggers.
+  - name: search
+    description: Endpoints that allow you to search through the user&#039;s financial data. Different from the autocomplete endpoints, the search accepts more advanced arguments.
+  - name: summary
+    description: These endpoints deliver summaries, like sums, lists of numbers and other processed information. Mainly used for the main dashboard and pretty specific for Firefly III itself.
+  - name: tags
+    description: This endpoint manages all of the user&#039;s tags.
+  - name: transactions
+    description: The most-used endpoints in Firefly III, these endpoints are used to manage the user&#039;s transactions.
+  - name: user_groups
+    description: User groups are the objects around which &quot;financial administrations&quot; are built.
+  - name: users
+    description: Use these endpoints to manage the users registered within Firefly III. You need to have the &quot;owner&quot; role to access these endpoints.
+  - name: webhooks
+    description: These endpoints can be used to manage the user&#039;s webhooks and triggers them if necessary.
+
+security:
+  - firefly_iii_auth: []
+  - local_bearer_auth: []
+paths:
+  /v1/about:
+    $ref: paths/about.yml#/paths/~1v1~1about
+  /v1/about/user:
+    $ref: paths/about.yml#/paths/~1v1~1about~1user
+  /v1/batch/finish:
+    $ref: paths/about.yml#/paths/~1v1~1batch~1finish
+  /v1/cron/{cliToken}:
+    $ref: paths/about.yml#/paths/~1v1~1cron~1{cliToken}
+  /v1/accounts:
+    $ref: paths/accounts.yml#/paths/~1v1~1accounts
+  /v1/accounts/{id}:
+    $ref: paths/accounts.yml#/paths/~1v1~1accounts~1{id}
+  /v1/accounts/{id}/attachments:
+    $ref: paths/accounts.yml#/paths/~1v1~1accounts~1{id}~1attachments
+  /v1/accounts/{id}/piggy-banks:
+    $ref: paths/accounts.yml#/paths/~1v1~1accounts~1{id}~1piggy-banks
+  /v1/accounts/{id}/transactions:
+    $ref: paths/accounts.yml#/paths/~1v1~1accounts~1{id}~1transactions
+  /v1/attachments:
+    $ref: paths/attachments.yml#/paths/~1v1~1attachments
+  /v1/attachments/{id}:
+    $ref: paths/attachments.yml#/paths/~1v1~1attachments~1{id}
+  /v1/attachments/{id}/download:
+    $ref: paths/attachments.yml#/paths/~1v1~1attachments~1{id}~1download
+  /v1/attachments/{id}/upload:
+    $ref: paths/attachments.yml#/paths/~1v1~1attachments~1{id}~1upload
+  /v1/autocomplete/accounts:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1accounts
+  /v1/autocomplete/bills:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1bills
+  /v1/autocomplete/budgets:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1budgets
+  /v1/autocomplete/categories:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1categories
+  /v1/autocomplete/currencies:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1currencies
+  /v1/autocomplete/currencies-with-code:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1currencies-with-code
+  /v1/autocomplete/object-groups:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1object-groups
+  /v1/autocomplete/piggy-banks:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1piggy-banks
+  /v1/autocomplete/piggy-banks-with-balance:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1piggy-banks-with-balance
+  /v1/autocomplete/recurring:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1recurring
+  /v1/autocomplete/rule-groups:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1rule-groups
+  /v1/autocomplete/rules:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1rules
+  /v1/autocomplete/subscriptions:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1subscriptions
+  /v1/autocomplete/tags:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1tags
+  /v1/autocomplete/transaction-types:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1transaction-types
+  /v1/autocomplete/transactions:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1transactions
+  /v1/autocomplete/transactions-with-id:
+    $ref: paths/autocomplete.yml#/paths/~1v1~1autocomplete~1transactions-with-id
+  /v1/available-budgets:
+    $ref: paths/available_budgets.yml#/paths/~1v1~1available-budgets
+  /v1/available-budgets/{id}:
+    $ref: paths/available_budgets.yml#/paths/~1v1~1available-budgets~1{id}
+  /v1/bills:
+    $ref: paths/bills.yml#/paths/~1v1~1bills
+  /v1/bills/{id}:
+    $ref: paths/bills.yml#/paths/~1v1~1bills~1{id}
+  /v1/bills/{id}/attachments:
+    $ref: paths/bills.yml#/paths/~1v1~1bills~1{id}~1attachments
+  /v1/bills/{id}/rules:
+    $ref: paths/bills.yml#/paths/~1v1~1bills~1{id}~1rules
+  /v1/bills/{id}/transactions:
+    $ref: paths/bills.yml#/paths/~1v1~1bills~1{id}~1transactions
+  /v1/budget-limits:
+    $ref: paths/budgets.yml#/paths/~1v1~1budget-limits
+  /v1/budgets:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets
+  /v1/budgets/transactions-without-budget:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets~1transactions-without-budget
+  /v1/budgets/{id}:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets~1{id}
+  /v1/budgets/{id}/attachments:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets~1{id}~1attachments
+  /v1/budgets/{id}/limits:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets~1{id}~1limits
+  /v1/budgets/{id}/limits/{limitId}:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets~1{id}~1limits~1{limitId}
+  /v1/budgets/{id}/limits/{limitId}/transactions:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets~1{id}~1limits~1{limitId}~1transactions
+  /v1/budgets/{id}/transactions:
+    $ref: paths/budgets.yml#/paths/~1v1~1budgets~1{id}~1transactions
+  /v1/categories:
+    $ref: paths/categories.yml#/paths/~1v1~1categories
+  /v1/categories/{id}:
+    $ref: paths/categories.yml#/paths/~1v1~1categories~1{id}
+  /v1/categories/{id}/attachments:
+    $ref: paths/categories.yml#/paths/~1v1~1categories~1{id}~1attachments
+  /v1/categories/{id}/transactions:
+    $ref: paths/categories.yml#/paths/~1v1~1categories~1{id}~1transactions
+  /v1/chart/account/overview:
+    $ref: paths/charts.yml#/paths/~1v1~1chart~1account~1overview
+  /v1/chart/balance/balance:
+    $ref: paths/charts.yml#/paths/~1v1~1chart~1balance~1balance
+  /v1/chart/budget/overview:
+    $ref: paths/charts.yml#/paths/~1v1~1chart~1budget~1overview
+  /v1/chart/category/overview:
+    $ref: paths/charts.yml#/paths/~1v1~1chart~1category~1overview
+  /v1/configuration:
+    $ref: paths/configuration.yml#/paths/~1v1~1configuration
+  /v1/configuration/{name}:
+    $ref: paths/configuration.yml#/paths/~1v1~1configuration~1{name}
+  /v1/currencies:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies
+  /v1/currencies/primary:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1primary
+  /v1/currencies/{code}:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}
+  /v1/currencies/{code}/accounts:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1accounts
+  /v1/currencies/{code}/available-budgets:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1available-budgets
+  /v1/currencies/{code}/bills:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1bills
+  /v1/currencies/{code}/budget-limits:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1budget-limits
+  /v1/currencies/{code}/disable:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1disable
+  /v1/currencies/{code}/enable:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1enable
+  /v1/currencies/{code}/primary:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1primary
+  /v1/currencies/{code}/recurrences:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1recurrences
+  /v1/currencies/{code}/rules:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1rules
+  /v1/currencies/{code}/transactions:
+    $ref: paths/currencies.yml#/paths/~1v1~1currencies~1{code}~1transactions
+  /v1/exchange-rates:
+    $ref: paths/currency_exchange_rates.yml#/paths/~1v1~1exchange-rates
+  /v1/exchange-rates/by-currencies/{from}/{to}:
+    $ref: paths/currency_exchange_rates.yml#/paths/~1v1~1exchange-rates~1by-currencies~1{from}~1{to}
+  /v1/exchange-rates/by-date/{date}:
+    $ref: paths/currency_exchange_rates.yml#/paths/~1v1~1exchange-rates~1by-date~1{date}
+  /v1/exchange-rates/{from}/{to}:
+    $ref: paths/currency_exchange_rates.yml#/paths/~1v1~1exchange-rates~1{from}~1{to}
+  /v1/exchange-rates/{from}/{to}/{date}:
+    $ref: paths/currency_exchange_rates.yml#/paths/~1v1~1exchange-rates~1{from}~1{to}~1{date}
+  /v1/exchange-rates/{id}:
+    $ref: paths/currency_exchange_rates.yml#/paths/~1v1~1exchange-rates~1{id}
+  /v1/data/bulk/transactions:
+    $ref: paths/data.yml#/paths/~1v1~1data~1bulk~1transactions
+  /v1/data/destroy:
+    $ref: paths/data.yml#/paths/~1v1~1data~1destroy
+  /v1/data/export/accounts:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1accounts
+  /v1/data/export/bills:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1bills
+  /v1/data/export/budgets:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1budgets
+  /v1/data/export/categories:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1categories
+  /v1/data/export/piggy-banks:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1piggy-banks
+  /v1/data/export/recurring:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1recurring
+  /v1/data/export/rules:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1rules
+  /v1/data/export/tags:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1tags
+  /v1/data/export/transactions:
+    $ref: paths/data.yml#/paths/~1v1~1data~1export~1transactions
+  /v1/data/purge:
+    $ref: paths/data.yml#/paths/~1v1~1data~1purge
+  /v1/insight/expense/asset:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1asset
+  /v1/insight/expense/bill:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1bill
+  /v1/insight/expense/budget:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1budget
+  /v1/insight/expense/category:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1category
+  /v1/insight/expense/expense:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1expense
+  /v1/insight/expense/no-bill:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1no-bill
+  /v1/insight/expense/no-budget:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1no-budget
+  /v1/insight/expense/no-category:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1no-category
+  /v1/insight/expense/no-tag:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1no-tag
+  /v1/insight/expense/tag:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1tag
+  /v1/insight/expense/total:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1expense~1total
+  /v1/insight/income/asset:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1income~1asset
+  /v1/insight/income/category:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1income~1category
+  /v1/insight/income/no-category:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1income~1no-category
+  /v1/insight/income/no-tag:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1income~1no-tag
+  /v1/insight/income/revenue:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1income~1revenue
+  /v1/insight/income/tag:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1income~1tag
+  /v1/insight/income/total:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1income~1total
+  /v1/insight/transfer/asset:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1transfer~1asset
+  /v1/insight/transfer/category:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1transfer~1category
+  /v1/insight/transfer/no-category:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1transfer~1no-category
+  /v1/insight/transfer/no-tag:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1transfer~1no-tag
+  /v1/insight/transfer/tag:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1transfer~1tag
+  /v1/insight/transfer/total:
+    $ref: paths/insight.yml#/paths/~1v1~1insight~1transfer~1total
+  /v1/link-types:
+    $ref: paths/links.yml#/paths/~1v1~1link-types
+  /v1/link-types/{id}:
+    $ref: paths/links.yml#/paths/~1v1~1link-types~1{id}
+  /v1/link-types/{id}/transactions:
+    $ref: paths/links.yml#/paths/~1v1~1link-types~1{id}~1transactions
+  /v1/transaction-links:
+    $ref: paths/links.yml#/paths/~1v1~1transaction-links
+  /v1/transaction-links/{id}:
+    $ref: paths/links.yml#/paths/~1v1~1transaction-links~1{id}
+  /v1/object-groups:
+    $ref: paths/object_groups.yml#/paths/~1v1~1object-groups
+  /v1/object-groups/{id}:
+    $ref: paths/object_groups.yml#/paths/~1v1~1object-groups~1{id}
+  /v1/object-groups/{id}/bills:
+    $ref: paths/object_groups.yml#/paths/~1v1~1object-groups~1{id}~1bills
+  /v1/object-groups/{id}/piggy-banks:
+    $ref: paths/object_groups.yml#/paths/~1v1~1object-groups~1{id}~1piggy-banks
+  /v1/piggy-banks:
+    $ref: paths/piggy_banks.yml#/paths/~1v1~1piggy-banks
+  /v1/piggy-banks/{id}:
+    $ref: paths/piggy_banks.yml#/paths/~1v1~1piggy-banks~1{id}
+  /v1/piggy-banks/{id}/attachments:
+    $ref: paths/piggy_banks.yml#/paths/~1v1~1piggy-banks~1{id}~1attachments
+  /v1/piggy-banks/{id}/events:
+    $ref: paths/piggy_banks.yml#/paths/~1v1~1piggy-banks~1{id}~1events
+  /v1/preferences:
+    $ref: paths/preferences.yml#/paths/~1v1~1preferences
+  /v1/preferences/{name}:
+    $ref: paths/preferences.yml#/paths/~1v1~1preferences~1{name}
+  /v1/recurrences:
+    $ref: paths/recurrences.yml#/paths/~1v1~1recurrences
+  /v1/recurrences/{id}:
+    $ref: paths/recurrences.yml#/paths/~1v1~1recurrences~1{id}
+  /v1/recurrences/{id}/transactions:
+    $ref: paths/recurrences.yml#/paths/~1v1~1recurrences~1{id}~1transactions
+  /v1/recurrences/{id}/trigger:
+    $ref: paths/recurrences.yml#/paths/~1v1~1recurrences~1{id}~1trigger
+  /v1/rule-groups:
+    $ref: paths/rule_groups.yml#/paths/~1v1~1rule-groups
+  /v1/rule-groups/{id}:
+    $ref: paths/rule_groups.yml#/paths/~1v1~1rule-groups~1{id}
+  /v1/rule-groups/{id}/rules:
+    $ref: paths/rule_groups.yml#/paths/~1v1~1rule-groups~1{id}~1rules
+  /v1/rule-groups/{id}/test:
+    $ref: paths/rule_groups.yml#/paths/~1v1~1rule-groups~1{id}~1test
+  /v1/rule-groups/{id}/trigger:
+    $ref: paths/rule_groups.yml#/paths/~1v1~1rule-groups~1{id}~1trigger
+  /v1/rules:
+    $ref: paths/rules.yml#/paths/~1v1~1rules
+  /v1/rules/{id}:
+    $ref: paths/rules.yml#/paths/~1v1~1rules~1{id}
+  /v1/rules/{id}/test:
+    $ref: paths/rules.yml#/paths/~1v1~1rules~1{id}~1test
+  /v1/rules/{id}/trigger:
+    $ref: paths/rules.yml#/paths/~1v1~1rules~1{id}~1trigger
+  /v1/search/accounts:
+    $ref: paths/search.yml#/paths/~1v1~1search~1accounts
+  /v1/search/transactions:
+    $ref: paths/search.yml#/paths/~1v1~1search~1transactions
+  /v1/summary/basic:
+    $ref: paths/summary.yml#/paths/~1v1~1summary~1basic
+  /v1/tags:
+    $ref: paths/tags.yml#/paths/~1v1~1tags
+  /v1/tags/{tag}:
+    $ref: paths/tags.yml#/paths/~1v1~1tags~1{tag}
+  /v1/tags/{tag}/attachments:
+    $ref: paths/tags.yml#/paths/~1v1~1tags~1{tag}~1attachments
+  /v1/tags/{tag}/transactions:
+    $ref: paths/tags.yml#/paths/~1v1~1tags~1{tag}~1transactions
+  /v1/transaction-journals/{id}:
+    $ref: paths/transactions.yml#/paths/~1v1~1transaction-journals~1{id}
+  /v1/transaction-journals/{id}/links:
+    $ref: paths/transactions.yml#/paths/~1v1~1transaction-journals~1{id}~1links
+  /v1/transactions:
+    $ref: paths/transactions.yml#/paths/~1v1~1transactions
+  /v1/transactions/{id}:
+    $ref: paths/transactions.yml#/paths/~1v1~1transactions~1{id}
+  /v1/transactions/{id}/attachments:
+    $ref: paths/transactions.yml#/paths/~1v1~1transactions~1{id}~1attachments
+  /v1/transactions/{id}/piggy-bank-events:
+    $ref: paths/transactions.yml#/paths/~1v1~1transactions~1{id}~1piggy-bank-events
+  /v1/user-groups:
+    $ref: paths/user_groups.yml#/paths/~1v1~1user-groups
+  /v1/user-groups/{id}:
+    $ref: paths/user_groups.yml#/paths/~1v1~1user-groups~1{id}
+  /v1/users:
+    $ref: paths/users.yml#/paths/~1v1~1users
+  /v1/users/{id}:
+    $ref: paths/users.yml#/paths/~1v1~1users~1{id}
+  /v1/webhooks:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks
+  /v1/webhooks/{id}:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks~1{id}
+  /v1/webhooks/{id}/messages:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks~1{id}~1messages
+  /v1/webhooks/{id}/messages/{messageId}:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks~1{id}~1messages~1{messageId}
+  /v1/webhooks/{id}/messages/{messageId}/attempts:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks~1{id}~1messages~1{messageId}~1attempts
+  /v1/webhooks/{id}/messages/{messageId}/attempts/{attemptId}:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks~1{id}~1messages~1{messageId}~1attempts~1{attemptId}
+  /v1/webhooks/{id}/submit:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks~1{id}~1submit
+  /v1/webhooks/{id}/trigger-transaction/{transactionId}:
+    $ref: paths/webhooks.yml#/paths/~1v1~1webhooks~1{id}~1trigger-transaction~1{transactionId}
+components:
+  schemas:
+    AccountArray:
+      $ref: components/schemas/AccountArray.yml
+    AccountProperties:
+      $ref: components/schemas/AccountProperties.yml
+    AccountRead:
+      $ref: components/schemas/AccountRead.yml
+    AccountRoleProperty:
+      $ref: components/schemas/AccountRoleProperty.yml
+    AccountSearchFieldFilter:
+      $ref: components/schemas/AccountSearchFieldFilter.yml
+    AccountSingle:
+      $ref: components/schemas/AccountSingle.yml
+    AccountStore:
+      $ref: components/schemas/AccountStore.yml
+    AccountTypeFilter:
+      $ref: components/schemas/AccountTypeFilter.yml
+    AccountTypeProperty:
+      $ref: components/schemas/AccountTypeProperty.yml
+    AccountUpdate:
+      $ref: components/schemas/AccountUpdate.yml
+    ArrayEntryWithCurrencyAndSum:
+      $ref: components/schemas/ArrayEntryWithCurrencyAndSum.yml
+    AttachableType:
+      $ref: components/schemas/AttachableType.yml
+    AttachmentArray:
+      $ref: components/schemas/AttachmentArray.yml
+    AttachmentProperties:
+      $ref: components/schemas/AttachmentProperties.yml
+    AttachmentRead:
+      $ref: components/schemas/AttachmentRead.yml
+    AttachmentSingle:
+      $ref: components/schemas/AttachmentSingle.yml
+    AttachmentStore:
+      $ref: components/schemas/AttachmentStore.yml
+    AttachmentUpdate:
+      $ref: components/schemas/AttachmentUpdate.yml
+    AutoBudgetPeriod:
+      $ref: components/schemas/AutoBudgetPeriod.yml
+    AutoBudgetType:
+      $ref: components/schemas/AutoBudgetType.yml
+    AutocompleteAccount:
+      $ref: components/schemas/AutocompleteAccount.yml
+    AutocompleteAccountArray:
+      $ref: components/schemas/AutocompleteAccountArray.yml
+    AutocompleteBill:
+      $ref: components/schemas/AutocompleteBill.yml
+    AutocompleteBillArray:
+      $ref: components/schemas/AutocompleteBillArray.yml
+    AutocompleteBudget:
+      $ref: components/schemas/AutocompleteBudget.yml
+    AutocompleteBudgetArray:
+      $ref: components/schemas/AutocompleteBudgetArray.yml
+    AutocompleteCategory:
+      $ref: components/schemas/AutocompleteCategory.yml
+    AutocompleteCategoryArray:
+      $ref: components/schemas/AutocompleteCategoryArray.yml
+    AutocompleteCurrency:
+      $ref: components/schemas/AutocompleteCurrency.yml
+    AutocompleteCurrencyArray:
+      $ref: components/schemas/AutocompleteCurrencyArray.yml
+    AutocompleteCurrencyCode:
+      $ref: components/schemas/AutocompleteCurrencyCode.yml
+    AutocompleteCurrencyCodeArray:
+      $ref: components/schemas/AutocompleteCurrencyCodeArray.yml
+    AutocompleteObjectGroup:
+      $ref: components/schemas/AutocompleteObjectGroup.yml
+    AutocompleteObjectGroupArray:
+      $ref: components/schemas/AutocompleteObjectGroupArray.yml
+    AutocompletePiggy:
+      $ref: components/schemas/AutocompletePiggy.yml
+    AutocompletePiggyArray:
+      $ref: components/schemas/AutocompletePiggyArray.yml
+    AutocompletePiggyBalance:
+      $ref: components/schemas/AutocompletePiggyBalance.yml
+    AutocompletePiggyBalanceArray:
+      $ref: components/schemas/AutocompletePiggyBalanceArray.yml
+    AutocompleteRecurrence:
+      $ref: components/schemas/AutocompleteRecurrence.yml
+    AutocompleteRecurrenceArray:
+      $ref: components/schemas/AutocompleteRecurrenceArray.yml
+    AutocompleteRule:
+      $ref: components/schemas/AutocompleteRule.yml
+    AutocompleteRuleArray:
+      $ref: components/schemas/AutocompleteRuleArray.yml
+    AutocompleteRuleGroup:
+      $ref: components/schemas/AutocompleteRuleGroup.yml
+    AutocompleteRuleGroupArray:
+      $ref: components/schemas/AutocompleteRuleGroupArray.yml
+    AutocompleteTag:
+      $ref: components/schemas/AutocompleteTag.yml
+    AutocompleteTagArray:
+      $ref: components/schemas/AutocompleteTagArray.yml
+    AutocompleteTransaction:
+      $ref: components/schemas/AutocompleteTransaction.yml
+    AutocompleteTransactionArray:
+      $ref: components/schemas/AutocompleteTransactionArray.yml
+    AutocompleteTransactionID:
+      $ref: components/schemas/AutocompleteTransactionID.yml
+    AutocompleteTransactionIDArray:
+      $ref: components/schemas/AutocompleteTransactionIDArray.yml
+    AutocompleteTransactionType:
+      $ref: components/schemas/AutocompleteTransactionType.yml
+    AutocompleteTransactionTypeArray:
+      $ref: components/schemas/AutocompleteTransactionTypeArray.yml
+    AvailableBudgetArray:
+      $ref: components/schemas/AvailableBudgetArray.yml
+    AvailableBudgetProperties:
+      $ref: components/schemas/AvailableBudgetProperties.yml
+    AvailableBudgetRead:
+      $ref: components/schemas/AvailableBudgetRead.yml
+    AvailableBudgetSingle:
+      $ref: components/schemas/AvailableBudgetSingle.yml
+    BadRequestResponse:
+      $ref: components/schemas/BadRequestResponse.yml
+    BasicSummary:
+      $ref: components/schemas/BasicSummary.yml
+    BasicSummaryEntry:
+      $ref: components/schemas/BasicSummaryEntry.yml
+    BillArray:
+      $ref: components/schemas/BillArray.yml
+    BillProperties:
+      $ref: components/schemas/BillProperties.yml
+    BillRead:
+      $ref: components/schemas/BillRead.yml
+    BillRepeatFrequency:
+      $ref: components/schemas/BillRepeatFrequency.yml
+    BillSingle:
+      $ref: components/schemas/BillSingle.yml
+    BillStore:
+      $ref: components/schemas/BillStore.yml
+    BillUpdate:
+      $ref: components/schemas/BillUpdate.yml
+    BudgetArray:
+      $ref: components/schemas/BudgetArray.yml
+    BudgetLimitArray:
+      $ref: components/schemas/BudgetLimitArray.yml
+    BudgetLimitProperties:
+      $ref: components/schemas/BudgetLimitProperties.yml
+    BudgetLimitRead:
+      $ref: components/schemas/BudgetLimitRead.yml
+    BudgetLimitSingle:
+      $ref: components/schemas/BudgetLimitSingle.yml
+    BudgetLimitStore:
+      $ref: components/schemas/BudgetLimitStore.yml
+    BudgetLimitUpdate:
+      $ref: components/schemas/BudgetLimitUpdate.yml
+    BudgetProperties:
+      $ref: components/schemas/BudgetProperties.yml
+    BudgetRead:
+      $ref: components/schemas/BudgetRead.yml
+    BudgetSingle:
+      $ref: components/schemas/BudgetSingle.yml
+    BudgetStore:
+      $ref: components/schemas/BudgetStore.yml
+    BudgetUpdate:
+      $ref: components/schemas/BudgetUpdate.yml
+    CategoryArray:
+      $ref: components/schemas/CategoryArray.yml
+    CategoryProperties:
+      $ref: components/schemas/CategoryProperties.yml
+    CategoryRead:
+      $ref: components/schemas/CategoryRead.yml
+    CategorySingle:
+      $ref: components/schemas/CategorySingle.yml
+    CategoryStore:
+      $ref: components/schemas/CategoryStore.yml
+    CategoryUpdate:
+      $ref: components/schemas/CategoryUpdate.yml
+    ChartDataPoint:
+      $ref: components/schemas/ChartDataPoint.yml
+    ChartDataSet:
+      $ref: components/schemas/ChartDataSet.yml
+    ChartDatasetPeriodProperty:
+      $ref: components/schemas/ChartDatasetPeriodProperty.yml
+    ChartLine:
+      $ref: components/schemas/ChartLine.yml
+    ConfigValueFilter:
+      $ref: components/schemas/ConfigValueFilter.yml
+    ConfigValueUpdateFilter:
+      $ref: components/schemas/ConfigValueUpdateFilter.yml
+    Configuration:
+      $ref: components/schemas/Configuration.yml
+    ConfigurationArray:
+      $ref: components/schemas/ConfigurationArray.yml
+    ConfigurationSingle:
+      $ref: components/schemas/ConfigurationSingle.yml
+    ConfigurationUpdate:
+      $ref: components/schemas/ConfigurationUpdate.yml
+    CreditCardTypeProperty:
+      $ref: components/schemas/CreditCardTypeProperty.yml
+    CronResult:
+      $ref: components/schemas/CronResult.yml
+    CronResultRow:
+      $ref: components/schemas/CronResultRow.yml
+    CurrencyArray:
+      $ref: components/schemas/CurrencyArray.yml
+    CurrencyExchangeProperties:
+      $ref: components/schemas/CurrencyExchangeProperties.yml
+    CurrencyExchangeRateArray:
+      $ref: components/schemas/CurrencyExchangeRateArray.yml
+    CurrencyExchangeRateRead:
+      $ref: components/schemas/CurrencyExchangeRateRead.yml
+    CurrencyExchangeRateSingle:
+      $ref: components/schemas/CurrencyExchangeRateSingle.yml
+    CurrencyExchangeRateStore:
+      $ref: components/schemas/CurrencyExchangeRateStore.yml
+    CurrencyExchangeRateStoreByDate:
+      $ref: components/schemas/CurrencyExchangeRateStoreByDate.yml
+    CurrencyExchangeRateStoreByPair:
+      $ref: components/schemas/CurrencyExchangeRateStoreByPair.yml
+    CurrencyExchangeRateUpdate:
+      $ref: components/schemas/CurrencyExchangeRateUpdate.yml
+    CurrencyExchangeRateUpdateNoDate:
+      $ref: components/schemas/CurrencyExchangeRateUpdateNoDate.yml
+    CurrencyProperties:
+      $ref: components/schemas/CurrencyProperties.yml
+    CurrencyRead:
+      $ref: components/schemas/CurrencyRead.yml
+    CurrencySingle:
+      $ref: components/schemas/CurrencySingle.yml
+    CurrencyStore:
+      $ref: components/schemas/CurrencyStore.yml
+    CurrencyUpdate:
+      $ref: components/schemas/CurrencyUpdate.yml
+    DataDestroyObject:
+      $ref: components/schemas/DataDestroyObject.yml
+    ExportFileFilter:
+      $ref: components/schemas/ExportFileFilter.yml
+    InsightGroup:
+      $ref: components/schemas/InsightGroup.yml
+    InsightGroupEntry:
+      $ref: components/schemas/InsightGroupEntry.yml
+    InsightTotal:
+      $ref: components/schemas/InsightTotal.yml
+    InsightTotalEntry:
+      $ref: components/schemas/InsightTotalEntry.yml
+    InsightTransfer:
+      $ref: components/schemas/InsightTransfer.yml
+    InsightTransferEntry:
+      $ref: components/schemas/InsightTransferEntry.yml
+    InterestPeriodProperty:
+      $ref: components/schemas/InterestPeriodProperty.yml
+    InternalExceptionResponse:
+      $ref: components/schemas/InternalExceptionResponse.yml
+    LiabilityDirectionProperty:
+      $ref: components/schemas/LiabilityDirectionProperty.yml
+    LiabilityTypeProperty:
+      $ref: components/schemas/LiabilityTypeProperty.yml
+    LinkType:
+      $ref: components/schemas/LinkType.yml
+    LinkTypeArray:
+      $ref: components/schemas/LinkTypeArray.yml
+    LinkTypeRead:
+      $ref: components/schemas/LinkTypeRead.yml
+    LinkTypeSingle:
+      $ref: components/schemas/LinkTypeSingle.yml
+    LinkTypeUpdate:
+      $ref: components/schemas/LinkTypeUpdate.yml
+    Meta:
+      $ref: components/schemas/Meta.yml
+    NotFoundResponse:
+      $ref: components/schemas/NotFoundResponse.yml
+    ObjectGroup:
+      $ref: components/schemas/ObjectGroup.yml
+    ObjectGroupArray:
+      $ref: components/schemas/ObjectGroupArray.yml
+    ObjectGroupRead:
+      $ref: components/schemas/ObjectGroupRead.yml
+    ObjectGroupSingle:
+      $ref: components/schemas/ObjectGroupSingle.yml
+    ObjectGroupUpdate:
+      $ref: components/schemas/ObjectGroupUpdate.yml
+    ObjectLink:
+      $ref: components/schemas/ObjectLink.yml
+    PageLink:
+      $ref: components/schemas/PageLink.yml
+    PiggyBankAccountRead:
+      $ref: components/schemas/PiggyBankAccountRead.yml
+    PiggyBankAccountStore:
+      $ref: components/schemas/PiggyBankAccountStore.yml
+    PiggyBankAccountUpdate:
+      $ref: components/schemas/PiggyBankAccountUpdate.yml
+    PiggyBankArray:
+      $ref: components/schemas/PiggyBankArray.yml
+    PiggyBankEventArray:
+      $ref: components/schemas/PiggyBankEventArray.yml
+    PiggyBankEventProperties:
+      $ref: components/schemas/PiggyBankEventProperties.yml
+    PiggyBankEventRead:
+      $ref: components/schemas/PiggyBankEventRead.yml
+    PiggyBankProperties:
+      $ref: components/schemas/PiggyBankProperties.yml
+    PiggyBankRead:
+      $ref: components/schemas/PiggyBankRead.yml
+    PiggyBankSingle:
+      $ref: components/schemas/PiggyBankSingle.yml
+    PiggyBankStore:
+      $ref: components/schemas/PiggyBankStore.yml
+    PiggyBankUpdate:
+      $ref: components/schemas/PiggyBankUpdate.yml
+    PolymorphicProperty:
+      $ref: components/schemas/PolymorphicProperty.yml
+    Preference:
+      $ref: components/schemas/Preference.yml
+    PreferenceArray:
+      $ref: components/schemas/PreferenceArray.yml
+    PreferenceRead:
+      $ref: components/schemas/PreferenceRead.yml
+    PreferenceSingle:
+      $ref: components/schemas/PreferenceSingle.yml
+    PreferenceUpdate:
+      $ref: components/schemas/PreferenceUpdate.yml
+    RecurrenceArray:
+      $ref: components/schemas/RecurrenceArray.yml
+    RecurrenceProperties:
+      $ref: components/schemas/RecurrenceProperties.yml
+    RecurrenceRead:
+      $ref: components/schemas/RecurrenceRead.yml
+    RecurrenceRepetition:
+      $ref: components/schemas/RecurrenceRepetition.yml
+    RecurrenceRepetitionStore:
+      $ref: components/schemas/RecurrenceRepetitionStore.yml
+    RecurrenceRepetitionType:
+      $ref: components/schemas/RecurrenceRepetitionType.yml
+    RecurrenceRepetitionUpdate:
+      $ref: components/schemas/RecurrenceRepetitionUpdate.yml
+    RecurrenceSingle:
+      $ref: components/schemas/RecurrenceSingle.yml
+    RecurrenceStore:
+      $ref: components/schemas/RecurrenceStore.yml
+    RecurrenceTransaction:
+      $ref: components/schemas/RecurrenceTransaction.yml
+    RecurrenceTransactionStore:
+      $ref: components/schemas/RecurrenceTransactionStore.yml
+    RecurrenceTransactionType:
+      $ref: components/schemas/RecurrenceTransactionType.yml
+    RecurrenceTransactionUpdate:
+      $ref: components/schemas/RecurrenceTransactionUpdate.yml
+    RecurrenceUpdate:
+      $ref: components/schemas/RecurrenceUpdate.yml
+    Rule:
+      $ref: components/schemas/Rule.yml
+    RuleAction:
+      $ref: components/schemas/RuleAction.yml
+    RuleActionKeyword:
+      $ref: components/schemas/RuleActionKeyword.yml
+    RuleActionStore:
+      $ref: components/schemas/RuleActionStore.yml
+    RuleActionUpdate:
+      $ref: components/schemas/RuleActionUpdate.yml
+    RuleArray:
+      $ref: components/schemas/RuleArray.yml
+    RuleGroup:
+      $ref: components/schemas/RuleGroup.yml
+    RuleGroupArray:
+      $ref: components/schemas/RuleGroupArray.yml
+    RuleGroupRead:
+      $ref: components/schemas/RuleGroupRead.yml
+    RuleGroupSingle:
+      $ref: components/schemas/RuleGroupSingle.yml
+    RuleGroupStore:
+      $ref: components/schemas/RuleGroupStore.yml
+    RuleGroupUpdate:
+      $ref: components/schemas/RuleGroupUpdate.yml
+    RuleRead:
+      $ref: components/schemas/RuleRead.yml
+    RuleSingle:
+      $ref: components/schemas/RuleSingle.yml
+    RuleStore:
+      $ref: components/schemas/RuleStore.yml
+    RuleTrigger:
+      $ref: components/schemas/RuleTrigger.yml
+    RuleTriggerKeyword:
+      $ref: components/schemas/RuleTriggerKeyword.yml
+    RuleTriggerStore:
+      $ref: components/schemas/RuleTriggerStore.yml
+    RuleTriggerType:
+      $ref: components/schemas/RuleTriggerType.yml
+    RuleTriggerUpdate:
+      $ref: components/schemas/RuleTriggerUpdate.yml
+    RuleUpdate:
+      $ref: components/schemas/RuleUpdate.yml
+    ShortAccountTypeProperty:
+      $ref: components/schemas/ShortAccountTypeProperty.yml
+    StringArrayItem:
+      $ref: components/schemas/StringArrayItem.yml
+    SystemInfo:
+      $ref: components/schemas/SystemInfo.yml
+    TagArray:
+      $ref: components/schemas/TagArray.yml
+    TagModel:
+      $ref: components/schemas/TagModel.yml
+    TagModelStore:
+      $ref: components/schemas/TagModelStore.yml
+    TagModelUpdate:
+      $ref: components/schemas/TagModelUpdate.yml
+    TagRead:
+      $ref: components/schemas/TagRead.yml
+    TagSingle:
+      $ref: components/schemas/TagSingle.yml
+    Transaction:
+      $ref: components/schemas/Transaction.yml
+    TransactionArray:
+      $ref: components/schemas/TransactionArray.yml
+    TransactionLink:
+      $ref: components/schemas/TransactionLink.yml
+    TransactionLinkArray:
+      $ref: components/schemas/TransactionLinkArray.yml
+    TransactionLinkRead:
+      $ref: components/schemas/TransactionLinkRead.yml
+    TransactionLinkSingle:
+      $ref: components/schemas/TransactionLinkSingle.yml
+    TransactionLinkStore:
+      $ref: components/schemas/TransactionLinkStore.yml
+    TransactionLinkUpdate:
+      $ref: components/schemas/TransactionLinkUpdate.yml
+    TransactionRead:
+      $ref: components/schemas/TransactionRead.yml
+    TransactionSingle:
+      $ref: components/schemas/TransactionSingle.yml
+    TransactionSplit:
+      $ref: components/schemas/TransactionSplit.yml
+    TransactionSplitStore:
+      $ref: components/schemas/TransactionSplitStore.yml
+    TransactionSplitUpdate:
+      $ref: components/schemas/TransactionSplitUpdate.yml
+    TransactionStore:
+      $ref: components/schemas/TransactionStore.yml
+    TransactionTypeFilter:
+      $ref: components/schemas/TransactionTypeFilter.yml
+    TransactionTypeProperty:
+      $ref: components/schemas/TransactionTypeProperty.yml
+    TransactionUpdate:
+      $ref: components/schemas/TransactionUpdate.yml
+    UnauthenticatedResponse:
+      $ref: components/schemas/UnauthenticatedResponse.yml
+    User:
+      $ref: components/schemas/User.yml
+    UserArray:
+      $ref: components/schemas/UserArray.yml
+    UserBlockedCodeProperty:
+      $ref: components/schemas/UserBlockedCodeProperty.yml
+    UserGroupArray:
+      $ref: components/schemas/UserGroupArray.yml
+    UserGroupRead:
+      $ref: components/schemas/UserGroupRead.yml
+    UserGroupReadAttributes:
+      $ref: components/schemas/UserGroupReadAttributes.yml
+    UserGroupReadMembers:
+      $ref: components/schemas/UserGroupReadMembers.yml
+    UserGroupReadRole:
+      $ref: components/schemas/UserGroupReadRole.yml
+    UserGroupSingle:
+      $ref: components/schemas/UserGroupSingle.yml
+    UserGroupUpdate:
+      $ref: components/schemas/UserGroupUpdate.yml
+    UserRead:
+      $ref: components/schemas/UserRead.yml
+    UserRoleProperty:
+      $ref: components/schemas/UserRoleProperty.yml
+    UserSingle:
+      $ref: components/schemas/UserSingle.yml
+    ValidationErrorResponse:
+      $ref: components/schemas/ValidationErrorResponse.yml
+    WebhookArray:
+      $ref: components/schemas/WebhookArray.yml
+    WebhookAttempt:
+      $ref: components/schemas/WebhookAttempt.yml
+    WebhookAttemptArray:
+      $ref: components/schemas/WebhookAttemptArray.yml
+    WebhookAttemptRead:
+      $ref: components/schemas/WebhookAttemptRead.yml
+    WebhookAttemptSingle:
+      $ref: components/schemas/WebhookAttemptSingle.yml
+    WebhookDelivery:
+      $ref: components/schemas/WebhookDelivery.yml
+    WebhookDeliveryArray:
+      $ref: components/schemas/WebhookDeliveryArray.yml
+    WebhookMessage:
+      $ref: components/schemas/WebhookMessage.yml
+    WebhookMessageArray:
+      $ref: components/schemas/WebhookMessageArray.yml
+    WebhookMessageRead:
+      $ref: components/schemas/WebhookMessageRead.yml
+    WebhookMessageSingle:
+      $ref: components/schemas/WebhookMessageSingle.yml
+    WebhookProperties:
+      $ref: components/schemas/WebhookProperties.yml
+    WebhookRead:
+      $ref: components/schemas/WebhookRead.yml
+    WebhookResponse:
+      $ref: components/schemas/WebhookResponse.yml
+    WebhookResponseArray:
+      $ref: components/schemas/WebhookResponseArray.yml
+    WebhookSingle:
+      $ref: components/schemas/WebhookSingle.yml
+    WebhookStore:
+      $ref: components/schemas/WebhookStore.yml
+    WebhookTrigger:
+      $ref: components/schemas/WebhookTrigger.yml
+    WebhookTriggerArray:
+      $ref: components/schemas/WebhookTriggerArray.yml
+    WebhookUpdate:
+      $ref: components/schemas/WebhookUpdate.yml
+  securitySchemes:
+    firefly_iii_auth:
+      type: oauth2
+      description: Default OAuth2 flow
+      flows:
+        authorizationCode:
+          authorizationUrl: https://demo.firefly-iii.org/oauth/authorize
+          tokenUrl: https://demo.firefly-iii.org/oauth/token
+          refreshUrl: https://demo.firefly-iii.org/oauth/token
+          scopes: {}
+    local_bearer_auth:
+      description: Optional Bearer token flow
+      type: http
+      scheme: bearer

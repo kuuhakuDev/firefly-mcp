@@ -1,0 +1,21 @@
+type: object
+required:
+  - name
+  - data
+properties:
+  created_at:
+    type: string
+    format: date-time
+    example: "2026-03-01T00:00:00+00:00"
+    readOnly: true
+  updated_at:
+    type: string
+    format: date-time
+    example: "2026-03-01T00:00:00+00:00"
+    readOnly: true
+  name:
+    type: string
+    format: string
+    example: currencyPreference
+  data:
+    $ref: '#/components/schemas/PolymorphicProperty'

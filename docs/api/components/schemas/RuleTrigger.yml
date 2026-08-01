@@ -1,0 +1,48 @@
+type: object
+required:
+  - type
+  - value
+properties:
+  id:
+    type: string
+    format: string
+    example: "2"
+    readOnly: true
+  created_at:
+    type: string
+    format: date-time
+    example: "2026-03-01T00:00:00+00:00"
+    readOnly: true
+  updated_at:
+    type: string
+    format: date-time
+    example: "2026-03-01T00:00:00+00:00"
+    readOnly: true
+  type:
+    $ref: '#/components/schemas/RuleTriggerKeyword'
+  value:
+    type: string
+    format: string
+    example: "tag1"
+    description: "The accompanying value the trigger responds to. This value is often mandatory, but this depends on the trigger."
+  prohibited:
+    type: boolean
+    example: false
+    default: false
+    description: If 'prohibited' is true, this rule trigger will be negated. 'Description is' will become 'Description is NOT' etc.
+  order:
+    type: integer
+    format: int32
+    example: 5
+    description: "Order of the trigger"
+    readOnly: true
+  active:
+    type: boolean
+    example: true
+    default: true
+    description: If the trigger is active. Defaults to true.
+  stop_processing:
+    type: boolean
+    example: false
+    default: false
+    description: When true, other triggers will not be checked if this trigger was triggered. Defaults to false.
