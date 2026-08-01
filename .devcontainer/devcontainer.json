@@ -1,6 +1,9 @@
 {
   "name": "Go Dev",
-  "image": "golang:1.26.5-bookworm",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "dev",
   "customizations": {
     "vscode": {
       "extensions": ["golang.go"]
@@ -12,7 +15,7 @@
       ]
     }
   },
-  "postCreateCommand": "echo 'export PATH=/go/bin:/usr/local/go/bin:$PATH' > /etc/profile.d/go-path.sh && chmod +x /etc/profile.d/go-path.sh && go version && go install golang.org/x/tools/gopls@latest",
+  "postCreateCommand": "go version && go install golang.org/x/tools/gopls@latest",
   "mounts": [
     "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
   ]
