@@ -1,5 +1,7 @@
 package firefly
 
+import "encoding/json"
+
 // JSON:API envelope types (Firefly III wraps everything in data/meta/links).
 
 type Meta struct {
@@ -57,18 +59,23 @@ type UserSingle struct {
 	Data UserRead `json:"data"`
 }
 
+// BasicSummaryEntry is one entry of /api/v1/summary/basic.
+//
+// MonetaryValue is documented as a number in the Firefly III OpenAPI spec,
+// but Firefly III serializes it as a decimal string (e.g. "123.450000000000").
+// json.Number accepts both forms and keeps the exact decimal value.
 type BasicSummaryEntry struct {
-	Key                   string  `json:"key,omitempty"`
-	Title                 string  `json:"title,omitempty"`
-	MonetaryValue         float64 `json:"monetary_value,omitempty"`
-	CurrencyID            string  `json:"currency_id,omitempty"`
-	CurrencyCode          string  `json:"currency_code,omitempty"`
-	CurrencySymbol        string  `json:"currency_symbol,omitempty"`
-	CurrencyDecimalPlaces int     `json:"currency_decimal_places,omitempty"`
-	NoAvailableBudgets    bool    `json:"no_available_budgets,omitempty"`
-	ValueParsed           string  `json:"value_parsed,omitempty"`
-	LocalIcon             string  `json:"local_icon,omitempty"`
-	SubTitle              string  `json:"sub_title,omitempty"`
+	Key                   string      `json:"key,omitempty"`
+	Title                 string      `json:"title,omitempty"`
+	MonetaryValue         json.Number `json:"monetary_value,omitempty"`
+	CurrencyID            string      `json:"currency_id,omitempty"`
+	CurrencyCode          string      `json:"currency_code,omitempty"`
+	CurrencySymbol        string      `json:"currency_symbol,omitempty"`
+	CurrencyDecimalPlaces int         `json:"currency_decimal_places,omitempty"`
+	NoAvailableBudgets    bool        `json:"no_available_budgets,omitempty"`
+	ValueParsed           string      `json:"value_parsed,omitempty"`
+	LocalIcon             string      `json:"local_icon,omitempty"`
+	SubTitle              string      `json:"sub_title,omitempty"`
 }
 
 type BasicSummary map[string]BasicSummaryEntry
