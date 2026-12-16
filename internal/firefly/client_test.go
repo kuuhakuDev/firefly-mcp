@@ -196,8 +196,46 @@ func TestBasicSummary(t *testing.T) {
 		t.Fatalf("GetBasicSummary: %v", err)
 	}
 	entry, ok := (*summary)["net-worth-in-EUR"]
-	if !ok || entry.MonetaryValue != 123.45 {
+	if !ok || entry.MonetaryValue.String() != "123.45" {
 		t.Fatalf("unexpected summary: %+v", summary)
+	}
+}
+
+// Firefly III (at least 6.7.x) serializes monetary_value as a decimal string,
+// even though the published OpenAPI spec documents it as a number.
+func TestBasicSummaryStringMonetaryValue(t *testing.T) {
+	c, _ := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"net-worth-in-AED":{"key":"net-worth-in-AED","monetary_value":"1234.560000000000","currency_code":"AED","value_parsed":"AED 1,234.56"},"spent-in-AED":{"key":"spent-in-AED","monetary_value":"-789.010000000000","currency_code":"AED"}}`))
+	})
+
+	summary, err := c.GetBasicSummary(context.Background(), "2026-03-01", "2026-03-31", "")
+	if err != nil {
+		t.Fatalf("GetBasicSummary: %v", err)
+	}
+	if got := (*summary)["net-worth-in-AED"].MonetaryValue.String(); got != "1234.560000000000" {
+		t.Fatalf("unexpected net worth %q", got)
+	}
+	if got := (*summary)["spent-in-AED"].MonetaryValue.String(); got != "-789.010000000000" {
+		t.Fatalf("unexpected spent %q", got)
+	}
+
+	// The tool output should expose the value as a JSON number without losing precision.
+	out, err := json.Marshal((*summary)["net-worth-in-AED"])
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	if !strings.Contains(string(out), `"monetary_value":1234.560000000000`) {
+		t.Fatalf("unexpected marshaled entry: %s", out)
+	}
+}
+
+func TestBasicSummaryInvalidMonetaryValue(t *testing.T) {
+	c, _ := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"net-worth-in-EUR":{"monetary_value":"not-a-number"}}`))
+	})
+
+	if _, err := c.GetBasicSummary(context.Background(), "2026-03-01", "2026-03-31", ""); err == nil {
+		t.Fatal("expected error for non-numeric monetary_value")
 	}
 }
 
